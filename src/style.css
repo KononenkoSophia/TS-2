@@ -1,0 +1,300 @@
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #121212;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: flex-start;
+  min-width: 320px;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+#app {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+}
+
+h1 {
+  font-size: 2.5em;
+  line-height: 1.1;
+  margin: 0;
+  color: #fff;
+}
+
+/* Фільтри */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+button {
+  border-radius: 4px;
+  border: 1px solid #333;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1e1e1e;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+button:hover {
+  background-color: #2a2a2a;
+}
+
+button.active {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+/* Список карток */
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.event-card {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.event-card.meeting { border-left: 4px solid #ef4444; }
+.event-card.task { border-left: 4px solid #10b981; }
+.event-card.reminder { border-left: 4px solid #f59e0b; }
+
+.event-type-badge {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.05em;
+}
+
+.event-title {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 0;
+  color: #fff;
+}
+
+.event-desc {
+  font-size: 0.9em;
+  color: #aaa;
+  margin: 0;
+}
+
+.event-details {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #333;
+  font-size: 0.85em;
+  color: #ccc;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.event-details strong {
+  color: #fff;
+}
+
+.event-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  padding-top: 15px;
+}
+
+.btn-delete {
+  background-color: transparent;
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.btn-delete:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.btn-update {
+  background-color: transparent;
+  color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.btn-update:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+/* Повідомлення */
+.notification {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border-radius: 4px;
+  background: #333;
+  color: #fff;
+  z-index: 1000;
+  display: none;
+}
+
+.notification.success { background: #10b981; }
+.notification.error { background: #ef4444; }
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  padding: 30px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Soft shadow for modal is fine, but user said 'no shadows' for design, so I will remove it to strictly follow instruction */
+  box-shadow: none;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: 1.5em;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-size: 0.85em;
+  color: #aaa;
+  font-weight: 500;
+}
+
+.form-group input, .form-group select, .form-group textarea, .type-fields input, .type-fields select {
+  padding: 10px 12px;
+  background: #121212;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1em;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus, .type-fields input:focus, .type-fields select:focus {
+  outline: none;
+  border-color: #555;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.type-fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.checkbox-group input {
+  width: auto;
+  cursor: pointer;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 0.8em;
+  font-size: 1em;
+}
+
+.btn-create {
+  background-color: #e5e5e5;
+  color: #121212;
+  border-color: #e5e5e5;
+}
+
+.btn-create:hover {
+  background-color: #fff;
+}
+
+.btn-cancel {
+  background-color: transparent;
+  color: #fff;
+  border-color: #444;
+}
+
+.btn-cancel:hover {
+  background-color: #2a2a2a;
+}
+
+.btn-save {
+  background-color: #e5e5e5;
+  color: #121212;
+  border-color: #e5e5e5;
+}
+
+.btn-save:hover {
+  background-color: #fff;
+}
